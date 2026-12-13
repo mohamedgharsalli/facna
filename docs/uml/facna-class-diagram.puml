@@ -1,0 +1,126 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+abstract class Utilisateur {
+  - id : int
+  - nom : String
+  - email : String
+  - photoCarte : Image
+  - statutValidation : String
+  - identifiantQR : String
+  + sInscrire()
+  + seConnecter()
+}
+
+class Étudiant {
+  - soldeTickets : int
+  + marquerPrésence()
+  + consulterMoyenne()
+  + utiliserTicket()
+  + offrirTickets()
+}
+
+class Enseignant {
+  + photographierNotes()
+  + vérifierTableau()
+  + envoyerMoyennes()
+}
+
+class Vendeur {
+  + vendreTickets()
+}
+
+class Cantine {
+  + validerTicket()
+}
+
+class Administrateur {
+  + validerInscription()
+  + gérerComptes()
+}
+
+class Cours {
+  - id : int
+  - matière : String
+}
+
+class Séance {
+  - id : int
+  - date : Date
+  - salle : String
+  - jour : String
+  - heureDébut : Time
+  - heureFin : Time
+  - dateExpiration : DateTime
+}
+
+class Présence {
+  - id : int
+  - horodatage : DateTime
+  - statut : String
+}
+
+class Note {
+  - id : int
+  - typeEvaluation : String
+  - valeur : double
+  - moyenne : double
+  - statut : String
+}
+
+class TransactionTicket {
+  - id : int
+  - type : String
+  - quantité : int
+  - montant : double
+  - date : Date
+}
+
+class Tarif {
+  - id : int
+  - catégorie : String
+  - quantité : int
+  - prix : double
+}
+
+class ListeNotesImportée {
+  - id : int
+  - photo : Image
+  - dateImport : Date
+  - statut : String
+}
+
+class LigneImportée {
+  - id : int
+  - nomLu : String
+  - valeurLue : double
+  - étudiantAssocié : String
+  - corrigé : boolean
+}
+
+Utilisateur <|-- Étudiant
+Utilisateur <|-- Enseignant
+Utilisateur <|-- Vendeur
+Utilisateur <|-- Cantine
+Utilisateur <|-- Administrateur
+Étudiant "1" -- "*" Présence : marque
+Étudiant "*" -- "*" Cours : suit
+Enseignant "1" -- "*" Cours : enseigne
+Cours "1" -- "*" Séance : programme
+Séance "1" -- "*" Présence : concerne
+Étudiant "1" -- "*" Note : obtient
+Cours "1" -- "*" Note : concerne
+Enseignant "1" -- "*" Note : publie
+Étudiant "1" -- "*" TransactionTicket : émetteur
+Étudiant "1" -- "*" TransactionTicket : destinataire
+Vendeur "1" -- "*" TransactionTicket : vend
+Cantine "1" -- "*" TransactionTicket : valide
+TransactionTicket "*" -- "1" Tarif : selon
+Enseignant "1" -- "*" ListeNotesImportée : importe
+ListeNotesImportée "1" -- "*" LigneImportée : contient
+LigneImportée "*" -- "1" Étudiant : associe
+
+note right of Présence
+  {unique (étudiant, séance)}
+end note
+@enduml

@@ -1,0 +1,28 @@
+name: facna
+description: "Facna — Smart Campus mobile app for FST Sidi Bouzid: QR attendance, AI grade reading, Ftouri digital tickets."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  animated_login: ^1.0.0
+  flutter_dotenv: ^5.1.0
+  flutter_face_capture: ^0.0.3
+  http: ^1.2.0
+  image_picker: ^1.0.0
+  mobile_scanner: ^5.0.0
+  qr_flutter: ^4.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - .env

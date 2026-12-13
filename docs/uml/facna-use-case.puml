@@ -1,0 +1,56 @@
+@startuml
+left to right direction
+actor "Utilisateur" as U
+actor "Étudiant" as Etu
+actor "Enseignant" as Ens
+actor "Vendeur" as Ven
+actor "Cantine" as Can
+actor "Administrateur" as Adm
+
+U <|-- Etu
+U <|-- Ens
+U <|-- Ven
+U <|-- Can
+U <|-- Adm
+
+rectangle "Facna" {
+  usecase "S'inscrire\n(Gmail + photo carte)" as UC1
+  usecase "Se connecter" as UC2
+  usecase "Marquer sa présence" as UC3
+  usecase "Scanner le QR" as UC4
+  usecase "Générer le QR\nde la séance" as UC5
+  usecase "Consulter sa moyenne" as UC6
+  usecase "Photographier\nla liste des notes" as UC7
+  usecase "Convertir en tableau\n(OCR)" as UC8
+  usecase "Vérifier et envoyer\nles moyennes" as UC9
+  usecase "Corriger le tableau" as UC10
+  usecase "Acheter des tickets\n(prix selon la catégorie)" as UC11
+  usecase "Vendre et envoyer\ndes tickets" as UC12
+  usecase "Scanner le QR\nde l'acheteur" as UC13
+  usecase "Utiliser un ticket\nau restaurant" as UC14
+  usecase "Valider le ticket" as UC15
+  usecase "Offrir des tickets" as UC16
+  usecase "Valider une inscription" as UC17
+  usecase "Gérer les comptes" as UC18
+}
+
+U -- UC1
+U -- UC2
+Etu -- UC3
+Etu -- UC6
+Etu -- UC11
+Etu -- UC14
+Etu -- UC16
+Ens -- UC5
+Ens -- UC7
+Ven -- UC12
+Can -- UC15
+Adm -- UC17
+Adm -- UC18
+UC3 ..> UC4 : <<include>>
+UC7 ..> UC8 : <<include>>
+UC7 ..> UC9 : <<include>>
+UC9 ..> UC10 : <<extend>>
+UC12 ..> UC13 : <<include>>
+UC14 ..> UC15 : <<include>>
+@enduml

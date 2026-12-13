@@ -1,0 +1,36 @@
+@startuml
+actor Enseignant
+actor Étudiant
+participant "App mobile" as App
+participant "Serveur" as Srv
+participant "Base de données" as BDD
+
+Enseignant -> App : Démarrer la séance (cours)
+App -> Srv : Créer la séance
+Srv -> BDD : INSERT séance
+BDD --> Srv : OK
+Srv --> App : Séance créée
+
+loop toutes les 60 secondes
+  Srv -> Srv : Générer un nouveau jeton QR
+  Srv --> App : Nouveau QR
+  App --> Enseignant : QR affiché (mis à jour)
+end
+
+Étudiant -> App : Scanner le QR (+ token session)
+App -> Srv : Vérifier le jeton + identité
+Srv -> Srv : Vérifier (séance ? jeton valide ?\nétudiant inscrit ? déjà présent ?)
+
+alt jeton valide et non déjà présent
+  Srv -> BDD : INSERT présence
+  BDD --> Srv : OK
+  Srv --> App : Confirmation
+  App --> Étudiant : "Présence enregistrée"
+else déjà présent
+  Srv --> App : Déjà présent
+  App --> Étudiant : "Présence déjà enregistrée"
+else jeton expiré ou invalide
+  Srv --> App : Jeton invalide
+  App --> Étudiant : "QR expiré ou invalide,\nscannez le nouveau code"
+end
+@enduml
